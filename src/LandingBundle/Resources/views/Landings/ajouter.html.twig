@@ -1,0 +1,74 @@
+{% extends "base.html.twig" %}
+{% block title %}
+    {{ parent() }}
+{% endblock %}
+{% block body %}
+
+    {{ form_start(form, {attr: { "class": "form-horizontal", "id":"frm-landing" }}) }}
+
+    <div class="container-fluid">
+        <h3>Ajouter une landing page</h3>
+        <div class="well">
+            <div class="form-group">
+                {{ form_label(form.titre, "titre :", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+                <div class="col-xs-12 col-sm-6">
+                    {{ form_widget(form.titre, {attr:{"class":"form-control"}} ) }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.template, "template :", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+                <div class="col-xs-12 col-sm-6">
+                    {{ form_widget(form.template, {attr:{"class":"form-control"}}) }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.css, "css :", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+                <div class="col-xs-12 col-sm-6">
+                    {{ form_widget(form.css, {attr:{"class":"form-control"}}) }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.publie, "publication :", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+                <div class="col-xs-12 col-sm-2">
+                    {{ form_widget(form.publie, {attr:{"class":"checkbox"}}) }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.metaKeywords, "mots clé :", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+                <div class="col-xs-12 col-sm-6">
+                    {{ form_widget(form.metaKeywords, {attr:{"class":"form-control", "placeholder":"mots cle "}}) }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.metaDescription, "Description :", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+                <div class="col-xs-12 col-sm-6">
+                    {{ form_widget(form.metaDescription, {attr:{"class":"form-control", "placeholder":"description "}}) }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.metaLang, "langue :", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+                <div class="col-xs-12 col-sm-6">
+                    {{ form_widget(form.metaLang, {attr:{"class":"form-control"}}) }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.metaAuthor, "meta auteur :", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+                <div class="col-xs-12 col-sm-6">
+                    {{ form_widget(form.metaAuthor, {attr:{"class":"form-control"}}) }}
+                </div>
+            </div>
+
+        </div>
+        <input type="submit" class="valider btn btn-success" value="valider">
+    </div>
+
+    {{ form_end(form, {"render_rest":false}) }}
+
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {{ parent() }}
+{% endblock %}
+
+{% block body %}
+    <!-- listing landing pages avec leurs auteurs-->
+
+    <div class="col-xs-12">
+        <a href="{{ path("admin_landing_ajout") }}" class="btn btn-info pull-right">Ajouter une landing page <span
+                    class="glyphicon glyphicon-plus-sign"></span></a>
+    </div>
+    {% if pages %}
+        <div class="col-xs-12">
+            <h3>Liste des landings pages <span class="badge">{{ pages|length }}</span></h3>
+            <hr>
+        </div>
+
+        <table class="table table-hover">
+            <th>ID</th>
+            <th>Date de création</th>
+            <th>Titre</th>
+            <th>Auteur</th>
+            <th>Template</th>
+            <th>Style</th>
+            <th><span class="glyphicon glyphicon-file" title="redactionnel"></span></th>
+            <th><span class="glyphicon glyphicon-globe" title="liens"></span></th>
+            <th><span class="glyphicon glyphicon-eye-open" title="publication"></span></th>
+            <th><span class="glyphicon glyphicon-pencil" title="modification"></span></th>
+            {% for page in pages %}
+                <tr>
+                    <td>{{ page.id }}</td>
+                    <td>{{ page.date|date("d/m/y") }}</td>
+                    <td><a href="{{ path("admin_landing_modif", {"id":page.id}) }}" data-toggle="tooltip"
+                           data-placement="right" title="Cliquez pour modifier">{{ page.titre }} </a></td>
+                    <td>{{ page.auteur.username }}</td>
+                    <td>{{ page.template.nom }}</td>
+                    <td>{{ page.css.nom }}</td>
+                    <td>{{ page.redactionnels|length }}</td>
+                    <td>{{ page.liens|length }}</td>
+                    <td>
+                        {% if page.auteur.id  == app.user.id %}
+                            <a href="javascript:publieLanding({{ page.id }})"
+                               class="pastille" data-id="{{ page.id }}"
+                               data-toggle="tooltip" data-placement="top" title="">
+                                <span class="glyphicon glyphicon-certificate"></span>
+                            </a>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <ul class="list-inline">
+
+                            {% if page.auteur.id  == app.user.id %}
+                                <li>
+                                    <a href="{{ path("admin_landing_modif", {"id":page.id}) }}" data-toggle="tooltip"
+                                       data-placement="right" title="Cliquez pour modifier">
+                                        <span class="glyphicon glyphicon-pencil"></span>
+                                    </a>
+                                </li>
+                            {% endif %}
+                        </ul>
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <div class="col-xs-12">
+            <h3>Pas de landing page</h3>
+        </div>
+    {% endif %}
+
+{% endblock %}
+
+{% block javascripts %}
+
+    <script>
+
+        function publieLanding(id) {
+            var pastille = $(".pastille[data-id='" + id + "']");
+            $.ajax({
+                url: "{{ path("admin_landing_masquer") }}",
+                method: "POST",
+                dataType: "json",
+                data: {"id": id},
+                success: function (posted) {
+                    var color = (posted.statut === 1) ? "success" : "danger";
+                    var rm = (color === "success") ? "danger" : "success";
+                    pastille.removeClass("text-" + rm).addClass("text-" + color);
+                    if (rm) {
+                        pastille.attr("title", "masquer");
+                    } else {
+                        pastille.attr("title", "demasquer");
+                    }
+                },
+                error: function (posted) {
+                    console.log(posted);
+                },
+                complete: function (posted) {
+                    console.log(posted);
+                }
+            });
+            pastille.removeClass("text-success").addClass("text-danger");
+        }
+    </script>
+
+{% endblock %}
+
+

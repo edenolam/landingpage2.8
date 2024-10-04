@@ -1,0 +1,28 @@
+{% extends "base.html.twig" %}
+
+{% block title %}
+    {{ parent() }}
+{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <h3>Changer le modèle de page</h3>
+        <form method="post">
+            <div class="form-group">
+                <label for="cible">Sélectionnez un nouveau modèle :</label>
+                <select class="form-control" id="cible" name="cible">
+                    {% for element in elements %}
+                        <option value="{{ element.idcible }}">{{ element.label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Valider</button>
+        </form>
+    </div>
+{% endblock %}
+
+
+{% block fichiersjs %}
+
+{% endblock %}
+

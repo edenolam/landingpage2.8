@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	{{parent() }}
+{% endblock %}
+
+{% block body %}			
+	<h2>Landing pages : {{ pages|length }}</h2>
+
+
+		{% for page in pages %}
+
+		
+		<div class="col-lg-4">		
+			<div class="panel panel-info">
+				<div class="panel-heading">
+			    	<h3 class="panel-title text-center">
+			    		{% if page.redactionnels|length > 0 %}
+			    			<a href="voir/{{page.url|raw}}.html">{% endif %}{{page.titre|raw}}{% if page.redactionnels|length > 0 %}</a>
+			    		{% endif %}
+			    	</h3>
+				</div>
+				
+			</div>
+		</div>	
+	
+	{% endfor %}
+	
+{% endblock %}
+
+
+

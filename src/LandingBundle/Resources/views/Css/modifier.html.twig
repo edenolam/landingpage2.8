@@ -1,0 +1,58 @@
+{% extends "base.html.twig" %}
+{% block title %}
+    {{ parent() }}
+{% endblock %}
+{% block body %}
+
+    {{ form_start(form, {attr: { "class": "form-horizontal", "id":"frm-css" }}) }}
+
+    <div class="container-fluid">
+        <h3>Modification fichier CSS</h3>
+        <div class="well">
+            <div class="form-group">
+                {{ form_label(form.nom, "Nom :", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+                <div class="col-xs-12 col-sm-6">
+                    {{ form_widget(form.nom, {required:false, attr:{"class":"form-control", "placeholder":"Nom"}}) }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.fichier, "Fichier CSS :", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+                <div class="col-xs-12 col-sm-6">
+                    {% if serviceFichiersCss.fichierExist(css.fichier) %}
+                        Fichier actuel : <a href="{{ path("file_viewer", {"type":"css", "fichier":css.fichier}) }}" target="_blank">{{ css.fichier }}</a>
+                    {% else %}
+                        Fichier introuvable ({{ css.fichier }})
+                    {% endif %}
+                    {{ form_widget(form.fichier, {required:false, attr:{"class":"form-control", "placeholder":"Fichier CSS"}}) }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.fichierLess, "Fichier Less :", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+                <div class="col-xs-12 col-sm-6">
+                    {% if serviceFichiersCss.fichierExist(css.fichierLess) %}
+                        {# Vérifiez le type du fichier avant de générer l'URL #}
+                        {% if css %}
+                            <a href="{{ path("file_viewer", {"type": "css", "fichier": css.fichier}) }}" target="_blank">{{ css.fichier }}</a>
+                        {% elseif less %}
+                            <a href="{{ path("file_viewer", {"type": "less", "fichier": less.fichier}) }}" target="_blank">{{ less.fichier }}</a>
+                        {% endif %}
+                    {% else %}
+                        Fichier introuvable ({{ css.fichierLess }})
+                    {% endif %}
+                    {{ form_widget(form.fichierLess, {required:false, attr:{"class":"form-control", "placeholder":"Fichier Less"}}) }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-xs-12 col-sm-offset-2 col-sm-6">
+                    <input type="submit" class="valider btn btn-success" value="Valider">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{ form_end(form, {"render_rest":false}) }}
+
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html.twig" %}
+{#form template#}
+{% block title %}
+    {{ parent() }}
+{% endblock %}
+{% block body %}
+
+    {{ form_start(form, {attr: { "class": "form-horizontal", "id":"frm-template" }}) }}
+
+    <div class="container-fluid">
+        <h3>Ajout template</h3>
+
+        <div class="well">
+            <div class="form-group">
+                {{ form_label(form.nom, "Nom :", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+                <div class="col-xs-12 col-sm-6">
+                    {{ form_widget(form.nom, {attr:{"class":"form-control", "placeholder":"nom "}} ) }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.fichier, "Fichier template:", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+                <div class="col-xs-12 col-sm-6">
+                    {{ form_widget(form.fichier, {attr:{"class":"widget-control", "placeholder":"fichier"}} ) }}
+                </div>
+                <input type="submit" class="valider btn btn-success m-3" value="Valider">
+            </div>
+        </div>
+    </div>
+
+    {{ form_end(form, {"render_rest":false}) }}
+
+{% endblock %}

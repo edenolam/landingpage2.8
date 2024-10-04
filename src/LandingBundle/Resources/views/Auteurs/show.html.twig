@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="row">
+
+    <div class="col-md-6">
+        <h3>Profile
+            {% if auteur.superAdmin %}
+                <span class="glyphicon glyphicon-king" data-toggle="tooltip" data-placement="top" title="superadmin"></span>
+            {% else %}
+                <span class="glyphicon glyphicon-pawn" data-toggle="tooltip" data-placement="top" title="auteur"></span>
+            {% endif %}
+        </h3>
+        <ul class="list-group">
+
+            <li class="list-group-item">Nom <span class="badge">{{ auteur.nom }}</span></li>
+            <li class="list-group-item">username <span class="badge">{{ auteur.username }}</span></li>
+            <li class="list-group-item">email <span class="badge">{{ auteur.email }}</span></li>
+            <li class="list-group-item">total de pages <span class="badge">{{ auteur.pages | length }}</span></li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
+
+{% block title %}
+
+{% endblock %}
+

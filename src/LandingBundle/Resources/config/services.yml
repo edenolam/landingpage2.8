@@ -1,0 +1,26 @@
+services:
+  landing.command.create_user:
+    class: LandingBundle\Command\CreateUserCommand
+    arguments: ['@security.password_encoder'] # Passer l'encodeur de mot de passe
+    tags:
+      - { name: 'console.command' }
+
+  landing.security_controller:
+    class: LandingBundle\Controller\SecurityController
+    arguments: [ '@security.authentication_utils' ]
+    public: true
+
+  landing.upload_css:
+    class: LandingBundle\Services\Fichiers
+    public: true
+    arguments: [ '%kernel.root_dir%/web/upload/css' ]
+
+  landing.upload_template:
+    class: LandingBundle\Services\Fichiers
+    public: true
+    arguments: [ '%kernel.root_dir%/web/upload/template' ]
+
+  landing.slugify:
+    class: LandingBundle\Services\Slugify
+    public: true
+

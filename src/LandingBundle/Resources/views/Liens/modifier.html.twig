@@ -1,0 +1,61 @@
+<div id="contenu-lien-{{ lien.ordre }}" data-ordre="{{ lien.ordre }}">
+
+    {{ form_start(form, { attr:{"class":"modif_lien", "lien-id":lien.id, "id":"formLien-" ~  lien.id, "route":path("lien_modif", {"id":lien.id})}}) }}
+
+
+    <div id="msg-lien-{{ lien.id }}"></div>
+    <div class="well">
+        <!-- direction fleches -->
+        {% if lien.page.liens|length > 1 %}
+            <div class="pull-right">
+                <span style="cursor:pointer;" class="glyphicon glyphicon-arrow-up move" data-id="{{ lien.id }}"
+                      data-dir="haut"></span>
+                <br>
+                <span style="cursor:pointer;" class="glyphicon glyphicon-arrow-down move" data-id="{{ lien.id }}"
+                      data-dir="bas"></span>
+            </div>
+        {% endif %}
+
+        <h3>Modifier</h3>
+
+        <!-- masque -->
+        <div class="btn-group">
+            <a href="javascript:masqueLien({{ lien.id }})"
+               class="btn btn-sm {{ (lien.masque)?"btn-danger":"btn-info" }}" id="btn-masque-{{ lien.id }}"
+               data-id="{{ lien.id }}" data-toggle="tooltip">{{ (lien.masque)?"demasquer":"masquer" }}</a>
+            <!-- un bouton doit avoir un type sinon il est de type submit par default -->
+
+            <!-- supprime -->
+            <a href="javascript:supprimerLien({{ lien.id }})" class="btn btn-danger btn-sm" data-toggle="tooltip">
+                supprimer</a>
+        </div>
+
+        <div id="cadre_lien-{{ lien.id }}" class="{{ (lien.masque)?"rouge":"" }}"><!-- si c'est true -->
+
+            <!-- titre -->
+            <div class="form-group">
+                {{ form_label(form.titre, "Titre", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+                <div class="col-xs-12 col-sm-12">
+                    {{ form_widget(form.titre, {attr:{"class":"form-control"}}) }}
+                </div>
+            </div>
+
+            <!-- url -->
+            <div class="form-group">
+                {{ form_label(form.url, "Lien", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+                <div class="col-xs-12 col-sm-12">
+                    {{ form_widget(form.url, {"id":"lien_" ~ lien.id, attr:{"class":"form-control"}}) }}
+                </div>
+            </div>
+
+            <!-- validation -->
+            <div class="text-center">
+                <input type="submit" class="valider btn btn-success btn-sm" value="Modifier">
+            </div>
+        </div>
+    </div>
+
+
+    {{ form_end(form,{"render_rest":false}) }}
+
+</div>

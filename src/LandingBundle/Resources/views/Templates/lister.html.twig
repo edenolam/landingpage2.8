@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	{{ parent() }}
+{% endblock %}
+
+{% block body %}
+
+	<div class="col-xs-12">
+	<a href="{{ path("template_ajout") }}" class="btn btn-info pull-right">Ajouter un template <span class="glyphicon glyphicon-plus-sign"></span></a>
+	</div>
+		<div class="col-xs-12">
+			<h3>Liste des templates <span class="badge">{{ templates|length }}</span></h3>
+		</div>
+	
+		{% if templates %}
+			<table class="table table-hover">
+				<th>Nom</th>
+				<th>Fichier</th>
+				<th>Modifier</th>
+				<th>Supprimer</th>
+				{% for template in templates %}
+
+				<tr>
+				    <td>{{template.nom}}</td>
+				    <td>{{template.fichier}}</td>
+				     <td>
+				       <ul class="list-inline">
+					       	<li>
+					       	<a href="{{path("template_modif", {"id":template.id})}}" data-toggle="tooltip" data-placement="top" title="Cliquez pour modifier le template"><span class="glyphicon glyphicon-pencil"></span></a>
+					       	</li>
+				       </ul>
+				    </td>
+				     <td>
+				       <ul class="list-inline">
+				       	 <li>				     
+						    <a href="{{path("template_supprime", {"id":template.id})}}" data-toggle="tooltip" data-placement="top" title="Cliquez ici pour supprimer le template'"><span class="glyphicon glyphicon-remove"></span></a>
+
+				       	 </li>
+				       </ul>
+				    </td>
+
+				</tr>
+				{% endfor %}
+			</table>
+		{% endif %}
+
+					
+{% endblock %}

@@ -1,0 +1,55 @@
+{
+	"files": {
+		"front.less": {
+			"engines": [
+				{
+					"compiler": "less",
+					"output": "front.css",
+					"options": {
+						"compress": false,
+						"ieCompat": false,
+						"strictMath": false,
+						"strictUnits": false,
+						"javascriptEnabled": false,
+						"sourceMap": true
+					}
+				}
+			],
+			"sources": []
+		},
+		"admin.less": {
+			"engines": [
+				{
+					"compiler": "less",
+					"output": "admin.css",
+					"options": {
+						"compress": false,
+						"ieCompat": false,
+						"strictMath": false,
+						"strictUnits": false,
+						"javascriptEnabled": false,
+						"sourceMap": true
+					}
+				}
+			],
+			"sources": []
+		},
+		"email.less": {
+			"engines": [
+				{
+					"compiler": "less",
+					"output": "email.css",
+					"options": {
+						"compress": false,
+						"ieCompat": false,
+						"strictMath": false,
+						"strictUnits": false,
+						"javascriptEnabled": false,
+						"sourceMap": false
+					}
+				}
+			],
+			"sources": []
+		}
+	}
+}

@@ -1,0 +1,477 @@
+{% extends "base.html.twig" %}
+{% block title %}
+    {{ parent() }}
+{% endblock %}
+{% block body %}
+    {{ form_start(form, {attr: { "class": "form-horizontal", "id":"frm-landing" }}) }}
+
+    <div class="container-fluid">
+        <div class="row mx-auto m">
+            <div class="col-lg-6 col-xs-12">
+                <h3>Modifier la landing page</h3>
+            </div>
+            <div class="col-lg-6 col-xs-12">
+                {% if landing.redactionnels|length > 0 %}
+                    <div class="btn-group pull-right">
+                        <a href="{{ path("previsualisation", {"url":landing.url}) }}" target="_blank"
+                           class="btn btn-primary">Apercu</a>
+                        <a href="{{ path("template_final", {"url":landing.url}) }}" target="_blank"
+                           class="btn btn-primary">Rendu final</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-6">
+                <div class="editeur well">
+                    <!-- titre -->
+                    <div class="form-group">
+                        {{ form_label(form.titre, "titre :", {"label_attr":{"class":"col-xs-12 col-sm-4 control-label"}}) }}
+                        <div class="col-xs-12 col-sm-8">
+                            {{ form_widget(form.titre, {attr:{"class":"col-xs-8 col-sm-6 form-control"}}) }}
+                        </div>
+                    </div>
+                    <!-- template -->
+                    <div class="form-group">
+                        {{ form_label(form.template, "template :", {"label_attr":{"class":"col-xs-12 col-sm-4 control-label"}}) }}
+                        <div class="col-xs-12 col-sm-8">
+                            {{ form_widget(form.template, {attr:{"class":"col-xs-8 col-sm-6 form-control"}}) }}
+                        </div>
+                    </div>
+                    <!-- css -->
+                    <div class="form-group">
+                        {{ form_label(form.css, "css :", {"label_attr":{"class":"col-xs-12 col-sm-4 control-label"}}) }}
+                        <div class="col-xs-12 col-sm-8">
+                            {{ form_widget(form.css, {attr:{"class":"col-xs-8 col-sm-6  form-control"}}) }}
+                        </div>
+                    </div>
+
+                    <!-- publication -->
+                    <div class="form-group">
+                        {{ form_label(form.publie, "publication : ", {"label_attr":{"class":"col-xs-12 col-sm-4 control-label"}}) }}
+                        <div class="col-xs-12 col-sm-8">
+                            {{ form_widget(form.publie, {attr:{"class":"col-xs-12 col-sm-12 checkbox"}}) }}</div>
+                    </div>
+
+                </div>
+
+            </div><!-- fin gauche -->
+
+            <div class="col-xs-6">
+                <div class="well">
+                    <div class="form-group">
+                        {{ form_label(form.metaKeywords, "mots clé :", {"label_attr":{"class":"col-xs-12 col-sm-4 control-label"}}) }}
+                        <div class="col-xs-12 col-sm-8">
+                            {{ form_widget(form.metaKeywords, {attr:{"class":"form-control", "placeholder":"mots cle "}}) }}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        {{ form_label(form.metaDescription, "Description :", {"label_attr":{"class":"col-xs-12 col-sm-4 control-label"}}) }}
+                        <div class="col-xs-12 col-sm-8">
+                            {{ form_widget(form.metaDescription, {attr:{"class":"form-control", "placeholder":"description "}}) }}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        {{ form_label(form.metaLang, "langue :", {"label_attr":{"class":"col-xs-12 col-sm-4 control-label"}}) }}
+                        <div class="col-xs-12 col-sm-8">
+                            {{ form_widget(form.metaLang, {attr:{"class":"form-control"}}) }}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        {{ form_label(form.metaAuthor, "meta auteur:", {"label_attr":{"class":"col-xs-12 col-sm-4 control-label"}}) }}
+                        <div class="col-xs-12 col-sm-8">
+                            {{ form_widget(form.metaAuthor, {attr:{"class":"form-control"}}) }}
+                        </div>
+                    </div>
+                </div>
+            </div><!-- fin droit -->
+            <div class="col-xs-2">
+                <div class="text-center">
+                    <input type="submit" class="btn btn-success btn-lg btn-block" value="Modifier">
+                </div>
+            </div>
+
+        </div><!-- fin row -->
+
+    </div>
+
+    {{ form_end(form, {"render_rest":false}) }}
+
+
+    <div id="form_ajout">
+        <div class="col-lg-9 cadre_ajout_redactionnel">
+            {{ form_start(formRedac, {attr:{"class":"ajout_contenu", "redac-id":landing.id, "route":path("ajouter_contenu_redac_landing", {"id":landing.id})}}) }}
+
+            <div class="well">
+                <div id="msg-redac-ajout-{{ landing.id }}">
+                    <button type="button" class="close" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <small>Ajouter un nouveau contenu</small>
+
+                <div class="form-group">
+                    {{ form_label(formRedac.titre, "Titre :", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+                    <div class="col-xs-12 col-sm-12">
+                        {{ form_widget(formRedac.titre, {attr:{"class":"form-control", "placeholder":"ajoutez un titre"}}) }}
+                    </div>
+                </div>
+                <div class="form-group">
+                    {{ form_label(formRedac.contenu, "Texte :", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+                    <div class="col-xs-12 col-sm-12">
+                        {{ form_widget(formRedac.contenu, {"id":"nouveau_contenu", attr:{"class":"form-control", "placeholder":"ajoutez du contenu redactionnel "}}) }}
+                    </div>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="valider btn btn-success">Ajouter <span
+                                class="glyphicon glyphicon-plus-sign"></span>
+                    </button>
+                </div>
+            </div><!-- fin well -->
+            {{ form_end(form,{"render_rest":false}) }}
+        </div><!-- col-lg-9 -->
+
+
+        <div class="col-lg-3 cadre_ajout_lien">
+            {{ form_start(formLien, {attr:{"class":"ajout_lien", "lien-id":landing.id, "route":path("lien_ajout", {"id":landing.id})}}) }}
+
+            <div class="well">
+
+                <div id="msg-lien-ajout-{{ landing.id }}"></div>
+                <small>Ajouter un nouveau lien</small>
+
+                <div class="form-group">
+                    {{ form_label(formLien.titre, "Titre", {"label_attr":{"class":"col-xs-12 col-sm-12 control-label"}}) }}
+                    <div class="col-xs-12 col-sm-12">
+                        {{ form_widget(formLien.titre, {attr:{"class":"form-control"}} ) }}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    {{ form_label(formLien.url, "Lien", {"label_attr":{"class":"col-xs-12 col-sm-12 control-label"}}) }}
+                    <div class="col-xs-12 col-sm-12">
+                        {{ form_widget(formLien.url, {attr:{"class":"form-control"}}) }}
+                    </div>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="valider btn btn-success">Ajouter <span
+                                class="glyphicon glyphicon-plus-sign"></span>
+                    </button>
+                </div>
+            </div>
+            {{ form_end(formLien,{"render_rest":false}) }}
+        </div>
+
+    </div><!-- fin form_ajout_ -->
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-9">
+                <div id="index_ecran_contenu"></div>
+            </div>
+            <div class="col-lg-3">
+                <div id="index_lien_contenu"></div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
+
+
+{% block javascripts %}
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+
+            var hasContentRedactionnel = {{ (landing.redactionnels|length > 0) ? "true" : "false" }};
+            $(".ajout_contenu").submit(function (e) {
+                $.ajax({
+                    url: $(this).attr("route"),
+                    method: "POST",
+                    dataType: "html",
+                    context: this,
+                    data: $(this).serialize(),
+                    success: function (retour) {
+                        if (hasContentRedactionnel) {
+                            $("#index_ecran_contenu").append(retour);
+                            // $("#msg-redac-ajout-" + $(this).attr("redac-id")).addClass('alert alert-success').text('Votre contenu a été ajouté');
+                            // $(".ajout_contenu").find("input").val("");
+                            // $(".ajout_contenu").find("textarea").val("");
+                            // console.log(eval("CKEDITOR.instances." + "nouveau_contenu" + ".setData('')"));
+                        }
+                    },
+                    error: function () {
+                        alert("La requête n'a pas abouti");
+                    }
+                });
+                e.preventDefault();
+            });
+
+
+
+            var hascontenulien = {{ (landing.liens|length > 0) ? "true" : "false" }};
+            //ajout lien
+            $(".ajout_lien").submit(function (e) {
+                $.ajax({
+                    url: $(this).attr("route"),
+                    method: "POST",
+                    dataType: "html",
+                    context: this,
+                    data: $(this).serialize(),
+                    success: function (retour) {
+                        if (hascontenulien) {
+                            $("#index_lien_contenu").append(retour);
+                            $("#msg-lien-ajout-" + $(this).attr("lien-id")).addClass('alert alert-success').text('le lien a été ajouté');
+                        } else {
+                            $("#index_lien_contenu").html(retour);
+                        }
+                        $(".ajout_lien").find("input").val("");
+                    },
+                    error: function () {
+                        alert("La requête n'a pas abouti");
+                    }
+                });
+                e.preventDefault();
+            });
+        });
+        //sortir du document ready car sinon elle n'existe pas
+        //supression de contenu redac
+
+        function supprimerRedac(id) {
+            if (confirm("voulez-vous supprimer ce contenu?")) {
+                $.ajax({
+                    url: "{{ path("supprimer_contenu_redac_landing") }}",
+                    method: "POST",
+                    dataType: "json",
+                    data: {"id": id},
+                    // quand on supprime on doit réafficher aucun contenu associé!!
+                    success: function (retour) {
+                        if (retour.retour){
+                            $("#form-" + id).remove();
+                        }
+                    },
+                    error: function () {
+                        alert("La requête n'a pas abouti");
+                    }
+                });
+            }
+        }
+
+        //supression de lien
+        function supprimerLien(id) {
+            if (confirm("voulez-vous supprimer ce lien?")) {
+                $.ajax({
+                    url: "{{ path("lien_supprime") }}",
+                    method: "POST",
+                    dataType: "json",
+                    data: {"id": id},
+                    success: function (retour) {
+                        // quand on supprime on doit réafficher aucun lien associé!!
+                        if (retour.retour) {
+                            $("#formLien-" + id).remove();
+                        }
+                    },
+                    error: function () {
+                        alert("La requête n'a pas abouti");
+                    }
+                });
+            }
+        }
+
+        //masque contenu redac
+        function masqueRedac(id) {
+            var bouton = $("#btn-masque-" + id);
+            var cadre = $("#cadre_redac-" + id);
+            $.ajax({
+                url: "{{ path("masquer_contenu_redac_landing") }}",
+                method: "POST",
+                dataType: "json",
+                data: {"id": id},
+                success: function (retour) {
+                    var color = (retour.statut == 1) ? "danger" : "info";
+                    var txt = (retour.statut == 1) ? "démasquer" : "masquer";
+                    var rm = (color == "success") ? "info" : "danger";
+                    bouton.removeClass("btn-" + rm).addClass("btn-" + color);
+                    bouton.text(txt);
+                    cadre.toggleClass("rouge");
+                    var conf = $("#msg-redac-" + id).addClass('alert alert-success').text('Votre contenu est masqué');
+                    if (retour.statut == 0) {
+                        var conf = $("#msg-redac-" + id).addClass('alert alert-success').text('Votre contenu est demasqué');
+                    }
+
+                },
+                error: function () {
+                    alert("La requête n'a pas abouti");
+                }
+            });
+
+
+        }
+
+        // masque lien
+        function masqueLien(id) {
+            var bouton = $("#btn-masque-" + id);
+            var cadre = $("#cadre_lien-" + id);
+            $.ajax({
+                url: "{{ path("lien_masque") }}",
+                method: "POST",
+                dataType: "json",
+                data: {"id": id},
+                success: function (retour) {
+                    var color = (retour.statut == 1) ? "danger" : "info";
+                    var txt = (retour.statut == 1) ? "démasquer" : "masquer";
+                    var rm = (color == "success") ? "info" : "danger";
+                    bouton.removeClass("btn-" + rm).addClass("btn-" + color);
+                    bouton.text(txt);
+                    cadre.toggleClass("rouge");
+                    var conf = $("#msg-lien-" + id).addClass('alert alert-success').text('Votre lien est masqué');
+                    if (retour.statut == 0) {
+                        var conf = $("#msg-lien-" + id).addClass('alert alert-success').text('Votre lien est demasqué');
+                    }
+
+                },
+                error: function () {
+                    alert("La requête n'a pas abouti");
+                }
+            });
+            // bouton.removeClass("btn-info").addClass("btn-danger");
+        }
+
+
+        $(document).ready(function () {
+//genere recup_contenu_redac_landing
+            $.ajax({
+                type: "GET",
+                url: "{{ path('recup_contenu_redac_landing') }}",
+                dataType: "html",
+                data: {"id":{{ landing.id }}},
+                success: function (retour) {
+                    $('#index_ecran_contenu').html(retour);
+
+
+                    //modif
+                    $(".modif_redac").submit(function (e) {
+                        e.preventDefault();
+                        $.ajax({
+                            url: $(this).attr("route"),
+                            type: 'POST',
+                            dataType: 'json',
+                            context: this,
+                            data: $(this).serialize(),
+                            success: function (retour) {
+                                var conf = $("#msg-redac-" + $(this).attr("redac-id")).addClass('alert alert-success').text('Votre contenu a ete modifié');
+                            },
+                            error: function () {
+                                alert("La requête n'a pas abouti");
+                            }
+                        });
+
+                    });
+                }
+            });
+            return false;
+
+        });
+
+        $(document).ready(function () {
+            //recuperer
+            $.ajax({
+                url: '{{ path('lien_recup') }}',
+                type: 'GET',
+                dataType: 'html',
+                data: {"id":{{ landing.id }}},
+                success: function (retour) {
+                    //modifier
+                    $("#index_lien_contenu").html(retour);
+                    $('.modif_lien').submit(function (e) {
+                        e.preventDefault();
+                        $.ajax({
+                            url: $(this).attr("route"),
+                            type: 'POST',
+                            dataType: 'json',
+                            context: this,
+                            data: $(this).serialize(),
+
+                            success: function (retour) {
+                                var conf = $("#msg-lien-" + $(this).attr("lien-id")).addClass('alert alert-success').text('Votre lien a ete modifié');
+
+                            },
+                            error: function () {
+                                alert("La requête n'a pas abouti");
+                            }
+                        });
+
+                    });
+                }
+            });
+            return false;
+        });
+
+
+        //function echange div
+        $("#index_ecran_contenu").on("click", ".move", function () {
+            $.ajax({
+                type: "GET",
+                url: "{{ path('inverse_contenu_redac_landing') }}",
+                dataType: 'json',
+                data: {"id": $(this).attr("data-id"), "direction": $(this).attr("data-dir")},//id et direction
+                success: function (retour) {
+                    if (retour.retour) {
+                        var idold = $("#contenu-redac-" + retour.old).find("textarea").attr("id");
+                        eval("CKEDITOR.instances." + idold + ".destroy()");
+                        var idnext = $("#contenu-redac-" + retour.next).find("textarea").attr("id");
+                        eval("CKEDITOR.instances." + idnext + ".destroy()");
+                        var told = $("#contenu-redac-" + retour.old).html(); //alert(t);
+                        var tnew = $("#contenu-redac-" + retour.next).html();
+                        //$("#contenu-redac-"+retour.old).html("");
+                        //$("#contenu-redac-"+retour.old).html("");
+                        //$("#contenu-redac-"+retour.next).html("");
+                        $("#contenu-redac-" + retour.old).html("" + tnew);
+                        $("#contenu-redac-" + retour.next).html("" + told);
+                        CKEDITOR.replace(idnext);
+                        CKEDITOR.replace(idold);
+
+                        //$('#redac-id":redactionnel.id').insertBefore('#redac-id":redactionnel.id');
+                    }
+
+                },
+                error: function () {
+                    alert("La requête n'a pas abouti");
+                }
+            });
+
+        });
+
+        //function echange div
+        $("#index_lien_contenu").on("click", ".move", function () {
+            $.ajax({
+                type: "GET",
+                url: "{{ path('lien_inverse') }}",
+                dataType: 'json',
+                data: {"id": $(this).attr("data-id"), "direction": $(this).attr("data-dir")},//id et direction
+                success: function (retour) {
+                    if (retour.retour) {
+                        var idold = $("#contenu-lien-" + retour.old).find("input").attr("id");
+                        var idnext = $("#contenu-lien-" + retour.next).find("input").attr("id");
+                        var told = $("#contenu-lien-" + retour.old).html();
+                        var tnew = $("#contenu-lien-" + retour.next).html();
+                        $("#contenu-lien-" + retour.old).html("" + tnew);
+                        $("#contenu-lien-" + retour.next).html("" + told);
+                    }
+                },
+                error: function () {
+                    alert("La requête n'a pas abouti");
+                }
+            });
+
+        });
+    </script>
+    <!-- quand je valide ajax dois envoyer les infos a une route pour que les donnees s'enregistre en bdd -->
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html.twig" %}
+{#form template#}
+{% block title %}
+    {{ parent() }}
+{% endblock %}
+{% block body %}
+
+    {{ form_start(form, {attr: { "class": "form-horizontal", "id":"frm-auteur" }}) }}
+
+
+        <h3>Modifier le profil</h3>
+        <div class="well">
+
+            <div class="form-group">
+                {{ form_label(form.nom, "Nom :", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+                <div class="col-xs-12 col-sm-6">
+                    {{ form_widget(form.nom, {attr:{"class":"form-control", "placeholder":"Nom de l'auteur"}} ) }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.username, "Username :", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+                <div class="col-xs-12 col-sm-6">
+                    {{ form_widget(form.username, {attr:{"class":"form-control", "placeholder":"Username"}} ) }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.email, "Email :", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+                <div class="col-xs-12 col-sm-6">
+                    {{ form_widget(form.email, {attr:{"class":"form-control", "placeholder":"email de l'auteur"}} ) }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.superAdmin, "Type d'auteur :", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+                <div class="col-xs-12 col-sm-6">
+                    {{ form_widget(form.superAdmin, {attr:{"class":"form-radio"}} ) }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.password.first, "Mot de passe :", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+                <div class="col-xs-12 col-sm-6">
+                    {{ form_widget(form.password.first, {"id":"mdp1","required":false, attr:{"class":"form-control"}}) }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.password.second, "retapez votre Mot de passe :", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+                <div class="col-xs-12 col-sm-6">
+                    {{ form_widget(form.password.second, {"id":"mdp2", "required":false, attr:{"class":"form-control"}}) }}
+                    <p class="help-block alert" id="info_mdp">Tapez deux fois le mot de passe</p>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <input type="submit" class="btn btn-success" value="Modifier">
+            </div>
+
+        </div>
+
+    {{ form_end(form, {"render_rest":false}) }}
+
+{% endblock %}
+
+{% block javascripts %}
+    <script>
+        $("#frm-auteur").submit(function (e) { // e = l'evenement du bouton submit
+            if ($('#mdp1').val() !== "" && $('#mdp2').val() != $('#mdp1').val()) { // si les deux valeur fourni ne sont pas egales
+                $('#info_mdp').text('retapez votre mot de passe');
+                e.preventDefault();// annule la validation du formulaire (du submit)
+            } else {
+                $('.alert').addClass('alert-success').html('votre profil a été mis a jour');
+            }
+        })
+    </script>
+{% endblock %}

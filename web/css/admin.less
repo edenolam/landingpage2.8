@@ -1,0 +1,126 @@
+//-------------------VARIABLES
+@bleu: #23A7CC;
+@blanc: #FFFFFF;
+@noir: #000000;
+@rouge: #D92E2B;
+@vert: #4FC414;
+@gray-darker: lighten(#000, 13.5%); // #222
+@gray-dark: lighten(#000, 20%); // #333
+@gray: lighten(#000, 33.5%); // #555
+@gray-light: lighten(#000, 46.7%); // #777
+@gray-lighter: lighten(#000, 93.5%); // #eee
+
+@w-xs: 576px;
+@w-sm: 768px;
+@w-md: 992px;
+@w-lg: 1200px;
+
+
+//-----------------mixins
+.transition(@duration,@what:all) {
+  -webkit-transition: @what @duration;
+  -moz-transition: @what @duration;
+  -ms-transition: @what @duration;
+  -o-transition: @what @duration;
+  transition: @what @duration;
+}
+
+html {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  padding-bottom: 6rem;
+  min-height: 100%;
+  font-family: "Raleway", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  height: 100%;
+}
+
+header {
+  background-color: @gray;
+  right: 0;
+  left: 0;
+  padding: 1rem;
+  text-align: center;
+  margin-bottom: 10px;
+
+  & h2 {
+    color: @blanc;
+    padding: 20px;
+  }
+}
+
+
+/* Remove the navbar's default margin-bottom and rounded borders */
+.navbar {
+  margin-bottom: 0;
+  border-radius: 0;
+}
+
+/* Set height of the grid so .sidenav can be 100% (adjust as needed) */
+.row.content {
+  height: 500px;
+  max-height: 100%;
+}
+.main-content{
+  padding-top: 20px;
+}
+
+#form_ajout {
+  margin-top: 20px;
+}
+
+.valider {
+  margin-top: 10px;
+}
+
+
+/* Set gray background color and 100% height */
+.sidenav {
+  padding-top: 20px;
+  background-color: #f1f1f1;
+  height: 100%;
+  .list-group{
+    margin-bottom: 0;
+  }
+}
+
+/* Set black background color, white text and some padding */
+footer {
+  background-color: #555;
+  color: white;
+  padding: 15px;
+  position: fixed;
+  bottom: 0;
+  left:0;
+  width: 100%;
+}
+
+
+//********************* partie responsive***************************/
+
+/* On small screens, set height to 'auto' for sidenav and grid */
+@media screen and (max-width: 767px) {
+  .cadre_ajout_redactionnel, .cadre_ajout_lien {
+    margin-bottom: 50px;
+  }
+
+  .sidenav {
+    height: auto;
+    padding: 15px;
+  }
+
+  .row.content {
+    height: auto;
+  }
+}
+
+

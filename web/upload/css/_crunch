@@ -1,0 +1,140 @@
+{
+	"files": {
+		"style-jaune.less": {
+			"engines": [
+				{
+					"compiler": "less",
+					"output": "style-jaune.css",
+					"options": {
+						"compress": false,
+						"ieCompat": false,
+						"strictMath": false,
+						"strictUnits": false,
+						"javascriptEnabled": false,
+						"sourceMap": true
+					}
+				}
+			],
+			"sources": []
+		},
+		"style-bleu.less": {
+			"engines": [
+				{
+					"compiler": "less",
+					"output": "style-bleu.css",
+					"options": {
+						"compress": false,
+						"ieCompat": false,
+						"strictMath": false,
+						"strictUnits": false,
+						"javascriptEnabled": false,
+						"sourceMap": true
+					}
+				}
+			],
+			"sources": []
+		},
+		"style-rouge.less": {
+			"engines": [
+				{
+					"compiler": "less",
+					"output": "style-rouge.css",
+					"options": {
+						"compress": false,
+						"ieCompat": false,
+						"strictMath": false,
+						"strictUnits": false,
+						"javascriptEnabled": false,
+						"sourceMap": true
+					}
+				}
+			],
+			"sources": []
+		},
+		"style-vert.less": {
+			"engines": [
+				{
+					"compiler": "less",
+					"output": "style-vert.css",
+					"options": {
+						"compress": false,
+						"ieCompat": false,
+						"strictMath": false,
+						"strictUnits": false,
+						"javascriptEnabled": false,
+						"sourceMap": true
+					}
+				}
+			],
+			"sources": []
+		},
+		"style-violet.less": {
+			"engines": [
+				{
+					"compiler": "less",
+					"output": "style-violet.css",
+					"options": {
+						"compress": false,
+						"ieCompat": false,
+						"strictMath": false,
+						"strictUnits": false,
+						"javascriptEnabled": false,
+						"sourceMap": true
+					}
+				}
+			],
+			"sources": []
+		},
+		"landing-style1.less": {
+			"engines": [
+				{
+					"compiler": "less",
+					"output": "landing-style1.css",
+					"options": {
+						"compress": false,
+						"ieCompat": false,
+						"strictMath": false,
+						"strictUnits": false,
+						"javascriptEnabled": false,
+						"sourceMap": true
+					}
+				}
+			],
+			"sources": []
+		},
+		"landing-style2.less": {
+			"engines": [
+				{
+					"compiler": "less",
+					"output": "landing-style2.css",
+					"options": {
+						"compress": false,
+						"ieCompat": false,
+						"strictMath": false,
+						"strictUnits": false,
+						"javascriptEnabled": false,
+						"sourceMap": true
+					}
+				}
+			],
+			"sources": []
+		},
+		"landing-style3.less": {
+			"engines": [
+				{
+					"compiler": "less",
+					"output": "landing-style3.css",
+					"options": {
+						"compress": false,
+						"ieCompat": false,
+						"strictMath": false,
+						"strictUnits": false,
+						"javascriptEnabled": false,
+						"sourceMap": true
+					}
+				}
+			],
+			"sources": []
+		}
+	}
+}

@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+{% block title %}
+    auteurs - {{ parent() }}
+{% endblock %}
+{% block body %}
+    <div class="col-xs-12">
+        <a href="{{ path("auteur_ajout") }}" class="btn btn-info pull-right">Ajouter un auteur <span class="glyphicon glyphicon-plus-sign"></span></a>
+    </div>
+    <div class="col-xs-12">
+        <h3>Liste des auteurs <span class="badge">{{ auteurs|length }}</span></h3>
+    </div>
+
+    {% block name %}
+    {% endblock %}
+    {% if auteurs %}
+        <table class="table table-hover">
+            <th>Nom</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Modifier</th>
+            <th>Supprimer</th>
+            {% for auteur in auteurs %}
+                <tr>
+                    <td>{{ auteur.nom }}</td>
+                    <td>{{ auteur.username }}</td>
+                    <td>{{ auteur.email }}</td>
+                    <td>
+                        {% if auteur.superAdmin %}
+                            <span class="glyphicon glyphicon-king" data-toggle="tooltip" data-placement="top" title="superadmin"></span>
+                        {% else %}
+                            <span class="glyphicon glyphicon-pawn" data-toggle="tooltip" data-placement="top" title="auteur"></span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <ul class="list-inline">
+                            <li>
+                                {% if auteur.id == app.user.id %}
+                                <a href="{{ path("auteur_modif", {"id":auteur.id}) }}" data-toggle="tooltip"
+                                   data-placement="top" title="Cliquez pour modifier l'auteur"><span class="glyphicon glyphicon-pencil"></span></a>
+                                {% endif %}
+                            </li>
+                        </ul>
+                    </td>
+                    <td>
+                        <ul class="list-inline">
+                            <li>
+                                {% if auteur.id == app.user.id %}
+                                    <a href="{{ path("auteur_supprime", {"id":auteur.id}) }}" data-toggle="tooltip"
+                                       data-placement="top" title="Cliquez ici pour supprimer l'auteur'"><span class="glyphicon glyphicon-remove"></span></a>
+                                {% endif %}
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+
+
+{% endblock %}

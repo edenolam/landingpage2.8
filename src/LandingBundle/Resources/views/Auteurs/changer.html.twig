@@ -1,0 +1,24 @@
+{% extends "base.html.twig" %}
+{#form template#}
+{% block body %}
+{% if elements|length > 1 %}
+	<div class="text-center well ">
+ 
+   <p>vous devez transferer les landing page de {{auteurOriginal.nom}} afin de le supprimer ?</p>
+  
+  <form action="" method="POST">
+    <select class="selectpicker" name="cible">
+    {% for element in elements if element.idcible != original %}
+        <option value="{{element.idcible}}">{{element.label}}</option>
+    {% endfor %}
+    
+    </select>
+    <button type="submit" class="btn btn-warning">valider</button>
+  </form>
+  {% else %}
+  <p class="alert alert-warning">Impossible de supprimer l'entrée</p>
+  <p class="text-center"><a href="javascript:history.go(-1)" class="btn btn-default">Retour</a></p> 
+  </div>
+  {% endif %}
+ 
+{% endblock %}

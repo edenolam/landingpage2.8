@@ -1,0 +1,12 @@
+{% extends "base.html.twig" %}
+{#admin#}
+{% block body %}
+	<div class="well">
+		<h2 class="text-center">Vous etes connecté en tant que {{app.user.nom}}</h2>
+		{% if app.user.superAdmin == true %}
+		<small class="btn btn-info">Vous avez le statut SuperAdmin </small>
+		{% else %}
+		<small>Vous avez le statut Admin </small>
+		{% endif %}
+	</div>	
+{% endblock %}

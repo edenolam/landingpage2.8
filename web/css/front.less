@@ -1,0 +1,363 @@
+//-------------------VARIABLES
+@bleu:#23A7CC;
+@bleuFonc:#2175BF;
+@blanc:#FFFFFF;
+@noir:#000000;
+@rouge:#D92E2B;
+@vert:#4FC414;
+@jaune:#FAC802;
+@orange:#FF7535;
+
+@w-xs:576px;
+@w-sm:768px;
+@w-md:992px;
+@w-lg:1170px;
+
+@h-carousel:400px;
+
+//-----------------mixins
+.transition(@duration,@what:all) {
+    -webkit-transition: @what @duration;
+    -moz-transition: @what @duration;
+    -ms-transition: @what @duration;
+    -o-transition: @what @duration;
+    transition: @what @duration;
+}
+.borderadius(@much) {
+    border-radius: @much;
+    -moz-border-radius: @much;
+    -khtml-border-radius: @much;
+    -webkit-border-radius: @much;
+}
+.opacity(@much) {
+    opacity: @much;
+    filter: alpha(opacity=@much);
+    -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=@much)";
+}
+.shadow(@much:10px,@color:@bleu) {
+    box-shadow:0px 0px @much 0px fade(darken(@color,40),40);
+}
+.h-25 {
+    margin:0; padding:0;
+    font-size:1px;
+    height:25px;
+}
+.fd-click {
+    cursor:pointer;
+}
+.pad-10 { padding:10px; }
+.col-green { color:@vert; }
+.col-red { color:@rouge; }
+.il-show { display:inline; }
+.il-hidden { display:none; }
+
+body {
+    position:relative;
+    margin:0; padding:0;
+    font-family:"Open Sans", "Arial", sans-serif;
+    font-size:11pt;
+}
+a {
+    color:@bleu;
+    text-decoration:none;
+    .transition(0.2s);
+    &:hover { color:darken(@bleu,20); text-decoration:none; }
+    &.nolink {
+        color:@noir;
+        cursor:default;
+        &:hover {
+            color:@noir;
+        }
+    }
+}
+
+header {
+    & .fond-bleu-fonce {
+        
+    background-color:darken(@bleu, 30);
+    }
+    & .fond-bleu-clair {
+        background-color:lighten(@bleu,10);
+    
+    }
+    & .bouton-connexion {
+        float:right; 
+        margin-top:10px;
+        
+    } 
+    & .input-group{
+        width:350px;
+        
+    }
+    & #champ_recherche{
+        background-color:#43BDDF;
+        
+        }
+    & .deposer{
+        margin-top:10px;    
+        background-color:@orange;
+        color:@blanc;
+    }
+    & .recherche{
+        margin-top:10px;
+        }
+    
+    & .navbar.vg-nav-head {
+        margin-bottom:0px;
+        border-radius:0px;
+        border:none; 
+        background-color:transparent;
+       
+        
+        & li{
+            list-style-type:none;   
+            display: inline;
+            left:0px;
+     
+        }
+        & a {
+            color:@blanc;
+ 
+            
+            
+        }
+    }
+}
+
+.breadcrumb{
+    background-color:transparent;
+    
+    }
+.fiche-logo{
+    top:0px;
+    left:0px;
+    }
+
+
+#main {
+    margin:25px auto;   
+}
+footer {
+    text-align:center;
+
+}
+.bl-footer{
+   background-color:@bleu; 
+   padding:20px;
+   width:100%;
+   color:@blanc;
+    }
+.bl-footer2{
+    background-color:@noir;
+    padding:20px;
+    }
+
+.vg-primary {
+    background-color:@bleu;
+}
+
+.vg-bloc {
+    background-color:@blanc;
+    padding:5px;
+    .shadow();
+}
+.vg-transp {
+    background-color:transparent !important; border:0;
+    box-shadow:none;
+}
+.vg-label {
+    font-weight:normal;
+}
+
+.vg-info-dark {
+    background-color:@bleu;
+}
+.vg-pos-rel {
+    position:relative;
+}
+.full-abs {
+    position:absolute; 
+    top:0px; bottom:0px; left:0px; right:0px;
+}
+.vg-lead {
+    font-size:1.5em;
+}
+
+/****************** FICHES DETAILS ********************/
+.fiche-logo {
+    max-width:200px;
+    max-height:120px;
+}
+.stack-images {
+    & .stack-container {
+        position:relative;
+        min-height:100px;
+        @media(max-width:@w-sm) {
+            min-height:50px;
+        }
+    }
+    & .stack-item {
+        position:absolute; top:0px; bottom:0px; left:0px; right:0px;
+        background:transparent url(/pics/trans.gif) center center no-repeat;
+        background-size:cover;
+        .opacity(0.8);
+        .transition(0.2s);
+        z-index:5;
+        &:hover {
+            .opacity(1.0);
+            z-index:6;
+        }
+        
+    }
+    & .stack-ligne {
+        float:left; margin:0px; padding:0px;
+        width:calc(100% / 12);
+        @media(max-width:@w-sm) {
+            width:calc(100% / 4);
+        }
+    }
+    & .stack-col {
+        float:left; margin:0px; padding:0px;
+        width:100%;
+    }
+
+}
+
+.note_global{
+    font-size:20px;
+    font-weight: bold;
+    color:@jaune;
+    }
+.calcul_avis{
+    color:@bleu;
+    font-weight:bold;
+    }
+#telephone{
+    margin-bottom:5px;}
+.cadre_tel{
+    width:150px;
+    padding:10px;
+    background-color:#FCD9FF;
+    border-radius:2px;
+    }
+.cadre_prix{
+    width:200px;
+    padding:10px;
+    background-color:purple;
+    color:@blanc;
+    border-radius:2px;
+        }
+
+.carousel-commentaires {
+    background-color:darken(@bleu,10);
+    & img.bg-slide {
+        width:100%;
+        height:@h-carousel !important;
+    }
+    & .carousel-titre { position:absolute; top:0px; left:0px; color:@blanc; padding:10px; margin:0px; font-size:1.8em; z-index:10; text-transform:uppercase; }
+    & .carousel-caption { text-align:left;  padding:10px; overflow:auto; top:40px; bottom:50px; }
+    & .commentaire-auteur { color:fade(@blanc,70); }
+    & .commentaire-texte { font-size:0.9em; }
+    & .carousel-control { z-index:5; }
+}
+
+.etoile {
+    color:fade(lighten(@noir,50),80);
+    text-decoration:none;
+    .transition(0.2s);
+    &[not=".unlit"]:hover, &.lit {
+        color:@jaune;
+    }
+    &.unlit {
+        color:fade(@noir,30);
+        text-shadow:none;
+    }
+}
+
+//***************** ESPACE MEMBRES *****************/
+.vg-em-liste{
+    & li:not(:last-child) {
+        margin-bottom:15px;
+    }
+    & .fa-li {
+        top:0.4em;
+    }
+}
+
+//***************** FICHE DOSSIER ******************/
+.dossier-demande-left {
+    @media(min-width:@w-sm){
+        width:calc(~"66% - 10px");
+    }
+}
+.dossier-demande-right {
+    background-color:@bleuFonc;
+    position:relative;
+    padding:20px;
+    @media(min-width:@w-sm) {
+        position:absolute;
+        top:0px; right:0px; bottom:0px;
+        width:33%;
+        padding:10px;
+    }
+}
+.dossier-demande-middle{
+    text-align:center;
+    @media(min-width:@w-sm){
+        position:absolute; top:50%; left:50%;
+        transform:translateX(-50%) translateY(-50%);
+    }
+}
+
+.vg-danger{
+    background-color:lighten(@rouge,45);
+}
+.vg-msg-admin {
+    display:block;
+    margin-left:5%;
+    padding:10px;
+    border-left:8px @bleu solid;
+}
+.vg-nonlu {
+    background-color:lighten(@bleu,50);
+}
+
+
+//********************** Fancybox titrages ***********/
+.fancybox-title-over-wrap {
+    width: 100%;
+    padding: 0;
+}
+.fancybox-title-over-wrap > div {
+    padding: 10px;
+}
+
+//**************** CHOSEN *******************/
+.vg-chosen {
+   & .chosen-single {
+        height:34px; line-height:34px;
+        & abbr {
+            top:12px;
+        }
+        & div {
+            padding-top:1px;
+            & b {
+                background-position:0px 6px;
+            }
+        }
+    }
+}
+
+//********* FONTAWESOME OVERWRITE ***********/
+.fa-li {
+    top:0.3em;
+}
+.cercle_reseaux{
+    display:inline-block;
+    height:30px;
+    width:30px;
+    border-radius:50%;
+    background-color:@blanc;
+    line-height:30px;
+    
+    }

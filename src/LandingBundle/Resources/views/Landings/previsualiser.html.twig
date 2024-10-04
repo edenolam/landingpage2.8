@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {{ parent() }}
+{% endblock %}
+{% block header %}
+
+    <form id="frm-switch">
+        <div class="col-md-2">
+            <select id="landing_template" class="form-control" name="landing[template]">
+                {% for template in templates %}
+                    <option value="{{ template.id }}">{{ template.nom }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select id="landing_css" class="form-control" name="landing[css]">
+                {% for style in styles %}
+                    <option value="{{ style.id }}">{{ style.nom }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <input type="submit" class="btn btn-success" value="valider">
+        <a href="{{ path("template_final", {"url":pages.url}) }}" target="_blank" class="btn btn-info pull-right">Rendu
+            final</a>
+    </form>
+
+
+{% endblock %}
+{% block body %}
+    <iframe id="coolframe" onload="calcHeight('coolframe');" src="{{ path("template_final", {url:pages.url}) }}"
+            style="width:100%; min-height:300px; border:0px; overflow: hidden;" seamless="seamless"></iframe>
+
+
+{% endblock %}
+
+{% block javascripts %}
+    <script>
+        $("#frm-switch").submit(function (e) {
+            var url = "{{ path("template_final", {url:pages.url}) }}?";
+            url += "&templateadmin=" + $("#landing_template").val();
+            url += "&cssadmin=" + $("#landing_css").val();
+            $("#coolframe").attr("src", url);
+            e.preventDefault();
+        });
+
+        function calcHeight(iframe) {//récupère la hauteur de la page
+            console.log(iframe);
+
+            var the_height = document.getElementById(iframe).contentWindow.document.body.scrollHeight;//change la hauteur de l'iframe
+            $("#" + iframe).css("height", the_height + "px");
+        }
+
+        function trigger() {
+            alert('chargé');
+        }
+    </script>
+{% endblock %}
+
+
+

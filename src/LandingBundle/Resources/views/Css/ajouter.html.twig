@@ -1,0 +1,51 @@
+{% extends "base.html.twig" %}
+{#form template#}
+{% block title %}
+	{{parent() }}
+{% endblock %}
+{% block body %}
+	
+				{{ form_start(form, {attr: { "class": "form-horizontal", "id":"frm-css" }}) }}
+
+					<div class="container-fluid">
+								<h3>Ajouter un fichier css</h3>
+
+							<div class="well">
+									<div class="form-group">
+									 {{ form_label(form.nom, "Nom :", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+
+								    <div class="col-xs-12 col-sm-6">
+								      {{ form_widget(form.nom, {attr:{"class":"form-control", "placeholder":"nom "}} )}}
+								      
+								    </div>
+
+								</div>
+
+								<div class="form-group">
+									 {{ form_label(form.fichier, "Fichier css:", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+
+								    <div class="col-xs-12 col-sm-6">
+								      	{{ form_widget(form.fichier, {required:true,attr:{"class":"widget-control", "placeholder":"fichier"}} )}}								      
+								    </div>
+
+								</div>
+
+								<div class="form-group">
+									 {{ form_label(form.fichierLess, "Fichier less:", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
+
+								    <div class="col-xs-12 col-sm-6">
+								      	{{ form_widget(form.fichierLess, {required:false,attr:{"class":"widget-control", "placeholder":"fichier"}} )}} 
+
+								    </div>
+
+								  
+									<button type="submit" class="valider btn btn-success" value="Uploader">Valider</button>
+								</div>
+							</div>
+								 
+
+					</div>	
+					
+				{{ form_end(form, {"render_rest":false}) }}
+	
+{% endblock %}
