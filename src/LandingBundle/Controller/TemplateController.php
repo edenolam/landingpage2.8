@@ -2,8 +2,6 @@
 
 namespace LandingBundle\Controller;
 
-use LandingBundle\Repository\TemplateRepository;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -20,7 +18,6 @@ class TemplateController extends Controller
     /**
      * @param Request $request
      * @return Response
-     * @Route("/admin/templates/lister", name="template")
      */
     public function listerAction(Request $request)
     {
@@ -31,12 +28,9 @@ class TemplateController extends Controller
         ));
     }
 
-    //ajouter
-
     /**
      * @param Request $request
      * @return RedirectResponse|Response
-     * @Route("/admin/templates/ajouter", name="template_ajout")
      */
     public function ajouterAction(Request $request)
     {
@@ -67,7 +61,6 @@ class TemplateController extends Controller
      * @param Request $request
      * @param $id
      * @return RedirectResponse|Response
-     * @Route("/admin/templates/modifier/{id}", name="template_modif", requirements={"\d+"})
      */
     public function modifierAction(Request $request, $id)
     {
@@ -98,13 +91,9 @@ class TemplateController extends Controller
 
     /**
      * Action pour changer le modèle associé à des pages spécifiques.
-     *
      * Cette action permet à l'utilisateur de changer le modèle de page associé à des pages spécifiques en sélectionnant un nouveau modèle parmi ceux disponibles.
-     *
      * @param Request $request La requête HTTP entrante.
      * @return RedirectResponse|Response Une réponse HTTP de redirection ou de rendu de vue.
-     *
-     * @Route("/admin/templates/changer/{id}", name="template_changer")
      */
     public function changerAction(Request $request)
     {
@@ -114,20 +103,15 @@ class TemplateController extends Controller
         $templateOriginal = $rp->find($id);
         $templates = $rp->findAll();
         $elements = array();
-
         foreach ($templates as $template) {
             $elements[] = array("idcible" => $template->getId(), "label" => $template->getNom());
-
         }
-
         if ($request->getMethod() === "POST") {
             $idcible = $request->get("cible");
             $cible = $rp->find($idcible);
-
             foreach ($templateOriginal->getPages() as $page) {
                 $page->setTemplate($cible);
             }
-
             $em->flush();
             return $this->redirectToRoute('template_supprime', array("id" => $id));
         }
@@ -141,9 +125,7 @@ class TemplateController extends Controller
     /**
      * @param Request $request
      * @return RedirectResponse
-     * @Route("/admin/templates/supprimer", name="template_supprime")
      */
-
     public function supprimerAction(Request $request)
     {
         $em = $this->getDoctrine()->getManager();
@@ -159,16 +141,11 @@ class TemplateController extends Controller
             // archive le fichier dans le dossier archive s'il n'est pas vide
             if ($template->getFichier() !== null && $template->getFichier() !== "") {
                 $this->get("landing.upload_template")->archive($template->getFichier());
-
             }
-
             // supprime l'enregistrement dans la bdd
             $em->remove($template);
             $em->flush();
-
         }
-
-
         return $this->redirectToRoute("template");
     }
 

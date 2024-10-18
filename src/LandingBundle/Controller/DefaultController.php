@@ -3,11 +3,8 @@
 namespace LandingBundle\Controller;
 
 use LandingBundle\Entity\Landing;
-use LandingBundle\Entity\Redactionnel;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\Security\Core\SecurityContext;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -15,7 +12,6 @@ class DefaultController extends Controller
 {
     /**
      * @return Response
-     * @Route("/", name="landing_homepage")
      */
     public function indexAction()
     {
@@ -27,11 +23,9 @@ class DefaultController extends Controller
         ));
     }
 
-
     /**
      * @param Request $request
      * @return Response
-     * @Route("/voir/{url}.html", name="template_final")
      */
     public function affichageTemplateAction(Request $request)
     {
@@ -99,7 +93,6 @@ class DefaultController extends Controller
         ));
     }
 
-
     public function verif($arg)
     {
         if ($arg !== "" && $arg !== null && $arg !== 0) {
@@ -112,7 +105,6 @@ class DefaultController extends Controller
     /**
      * @param Request $request
      * @return Response
-     * @Route("/contact", name="contacter")
      */
     public function ContactAction(Request $request)
     {
@@ -177,7 +169,6 @@ class DefaultController extends Controller
     /**
      * @param Request $request
      * @return Response
-     * @Route("/authentifier", name="authentifier")
      */
     //action authentication avant envoi email
     public function authentifierAction(Request $request)

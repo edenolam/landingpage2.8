@@ -1,7 +1,6 @@
 <?php 
 namespace LandingBundle\Controller;
 
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -11,11 +10,9 @@ use Symfony\Component\HttpFoundation\Response;
 
 class CssController extends Controller
 {
-
     /**
      * @param Request $request
      * @return Response
-     * @Route("/admin/styles/lister", name="css")
      */
     public function listerAction(Request $request)
     {
@@ -26,12 +23,9 @@ class CssController extends Controller
         ));
     }
 
-    //ajouter
-
     /**
      * @param Request $request
      * @return RedirectResponse|Response
-     * @Route("/admin/styles/ajouter", name="css_ajout")
      */
     public function ajouterAction(Request $request)
     {
@@ -69,7 +63,6 @@ class CssController extends Controller
     /**
      * @param Request $request
      * @return RedirectResponse|Response
-     * @Route("/admin/styles/modifier", name="css_modif")
      */
       public function modifierAction(Request $request)
       {
@@ -107,16 +100,12 @@ class CssController extends Controller
               ));
       }
 
-
     /**
      * Action pour changer le style associé à des pages spécifiques.
-     *
      * Cette action permet à l'utilisateur de changer le style CSS associé à des pages spécifiques en sélectionnant un nouveau style parmi ceux disponibles.
-     *
      * @param Request $request La requête HTTP entrante.
      * @return RedirectResponse|Response Une réponse HTTP de redirection ou de rendu de vue.
      *
-     * @Route("/admin/styles/changer/{id}", name="css_changer")
      */
     public function changerAction(Request $request)
     {
@@ -145,18 +134,11 @@ class CssController extends Controller
         ));
     }
 
-
-
-
     /**
      * Action pour supprimer un style CSS.
-     *
      * Cette action permet de supprimer un style CSS de la base de données. Si le style est associé à des pages, l'utilisateur est redirigé vers une page pour changer le style associé aux pages concernées. Sinon, le style est archivé et l'enregistrement est supprimé de la base de données.
-     *
      * @param Request $request La requête HTTP entrante.
      * @return RedirectResponse Une réponse HTTP de redirection.
-     *
-     * @Route("/admin/styles/supprimer", name="css_supprime")
      */
     public function supprimerAction(Request $request)
     {
@@ -181,11 +163,5 @@ class CssController extends Controller
         }
         return $this->redirectToRoute("css");
     }
-
-
-
-     
-
-
 }
 

@@ -2,21 +2,17 @@
 
 namespace LandingBundle\Controller;
 
-use App\DataFixtures\UserFixtures;
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use LandingBundle\Entity\Auteur;
 use LandingBundle\Form\AuteurType;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
 
 class AuteurController extends Controller
 {
-
     /**
      * @return Response
-     * @Route("/admin/auteurs/liste", name="auteurs_list")
      */
     public function listerAction()
     {
@@ -27,11 +23,10 @@ class AuteurController extends Controller
     }
 
     /**
-     * @Route("/admin/auteur/show/{id}", name="auteur_show")
      * @param $id
      * @return Response
      */
-    public function show($id)
+    public function showAction($id)
     {
         $auteur = $this->getDoctrine()->getRepository(Auteur::class)->find($id);
         return $this->render('LandingBundle:Auteurs:show.html.twig', array(
@@ -39,11 +34,9 @@ class AuteurController extends Controller
         ));
     }
 
-
     /**
      * @param Request $request
      * @return RedirectResponse|Response
-     * @Route("/admin/auteur/ajout", name="auteur_ajout")
      */
     public function ajouterAction(Request $request)
     {
@@ -66,22 +59,18 @@ class AuteurController extends Controller
         return $this->render('LandingBundle:Auteurs:ajouter.html.twig', array(
             'form' => $form->createView()
         ));
-
     }
-
 
     /**
      * @param Request $request
      * @param $id
      * @return RedirectResponse|Response
-     * @Route("/admin/auteur/modifier/{id}", name="auteur_modif", requirements={"id":"\d+"})
      */
     public function modifierAction(Request $request, $id)
     {
         $em = $this->getDoctrine()->getManager();
         $auteur = $em->getRepository(Auteur::class)->find($id);
         $ancienpassword = $auteur->getPassword(); //ancien password de l'user ENCODE
-
         //return $this->redirectToRoute("auteur_modif");// redirection vers auteur_modif
         $encoder = $this->container->get('security.password_encoder');
         $form = $this->createForm(AuteurType::class, $auteur);
@@ -102,19 +91,15 @@ class AuteurController extends Controller
             return $this->redirectToRoute("auteurs_list", array(
                 'id' => $auteur->getId()
             ));
-
         }
         return $this->render('LandingBundle:Auteurs:modifier.html.twig', array(
             'form' => $form->createView()
         ));
-
     }
-
 
     /**
      * @param Request $request
      * @return Response
-     * @Route("/admin/auteur/changer/{id}", name="auteur_changer", requirements={"id":"\id+"})
      */
     public function changerAction(Request $request)
     {
@@ -132,7 +117,6 @@ class AuteurController extends Controller
                 "label" => $auteur->getNom()
             );
         }
-
         if ($request->getMethod() === "POST") {
             $idcible = $request->get("cible");
             $cible = $idcible->find($idcible);
@@ -145,7 +129,6 @@ class AuteurController extends Controller
                 "id" => $id
             ));
         }
-
         return $this->render('LandingBundle:Auteurs:changer.html.twig', array(
             "elements" => $elements,
             "original" => $id,
@@ -153,14 +136,9 @@ class AuteurController extends Controller
         ));
     }
 
-
-
-    //supprimer auteur
-
     /**
      * @param Request $request
      * @return RedirectResponse
-     * @Route("/admin/auteurs/supprimer/{id}", name="auteur_supprime", requirements={"id":"\d+"})
      */
     public function supprimerAction(Request $request)
     {
@@ -168,7 +146,6 @@ class AuteurController extends Controller
         $repAuteurs = $em->getRepository("LandingBundle:Auteur");
         $id = $request->get("id");
         $auteur = $repAuteurs->find($id);
-
         if (count($auteur->getPages()) > 0) {
             //l'auteur a supprimer a des pages -> si oui -> redirection pour reattribuer les pages a un autre auteur
             $this->addFlash('success', 'Auteur a des landing pages a reattribuer');
@@ -181,10 +158,6 @@ class AuteurController extends Controller
             $em->flush();
             $this->addFlash('success', 'Auteur supprimé pas de pages !');
         }
-
         return $this->redirectToRoute("auteurs_list");
-
     }
-
-
 }

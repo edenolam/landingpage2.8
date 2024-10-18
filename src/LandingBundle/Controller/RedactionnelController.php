@@ -11,7 +11,6 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use LandingBundle\Form\RedactionnelType;
 use LandingBundle\Entity\Redactionnel;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 
@@ -22,7 +21,6 @@ class RedactionnelController extends Controller
      *
      * @param Request $request
      * @return Response
-     * @Route("/admin/redactionnels/recuperer", name="recup_contenu_redac_landing")
      * @throws Exception
      */
     public function recupererAction(Request $request)
@@ -93,7 +91,6 @@ class RedactionnelController extends Controller
      * @param Request $request
      * @param $id
      * @return Response
-     * @Route("/admin/redactionnels/modifier/{id}", name="modif_contenu_redac_landing")
      */
     public function modifierAction(Request $request, $id)
     {
@@ -115,9 +112,7 @@ class RedactionnelController extends Controller
     /**
      * @param Request $request
      * @return Response
-     * @throws NoResultException
-     * @throws NonUniqueResultException
-     * @Route("/admin/redactionnels/ajouter", name="ajouter_contenu_redac_landing")
+     * @throws Exception
      */
     public function ajouterAction(Request $request)
     {
@@ -127,7 +122,6 @@ class RedactionnelController extends Controller
         $repLanding = $em->getRepository("LandingBundle:Landing");
         $id = $request->get("id"); //id de la landing page
         $landing = $repLanding->find($id);
-
         $form = $this->createForm(RedactionnelType::class, $redactionnel);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
@@ -136,12 +130,9 @@ class RedactionnelController extends Controller
             $prochainordre = $repRedactionnel->prochainOrdre($landing);
             $redactionnel->setOrdre($prochainordre);
             $redactionnel->setMasque(0);
-
             $em->persist($redactionnel);// garde en memoire
             $em->flush();// execute pile d'instruction
-
             $this->addFlash('notice', 'contenu bien ajouté');
-
             $contenufinal = $this->rendu($request, $redactionnel->getId()); //retourne contenu html du formulaire de modif du nouvel élément
             return new Response($contenufinal);
         }
@@ -155,7 +146,6 @@ class RedactionnelController extends Controller
     /**
      * @param Request $request
      * @return Response
-     * @Route("/admin/redactionnel/supprimer", name="supprimer_contenu_redac_landing")
      */
     public function supprimerAction(Request $request)
     {
@@ -163,7 +153,6 @@ class RedactionnelController extends Controller
         $rp = $em->getRepository("LandingBundle:Redactionnel");
         $id = $request->get("id");
         $redactionnel = $rp->find($id);
-
         $q = $em->createQuery("UPDATE LandingBundle:Redactionnel rd
 							   SET rd.ordre = (rd.ordre - 1)
 							   WHERE (rd.ordre > :ordre AND rd.page = :page)")
@@ -175,8 +164,6 @@ class RedactionnelController extends Controller
         $em->remove($redactionnel);
         $em->flush();
         $this->addFlash('notice', 'contenu bien supprimé');
-
-
         return new Response(json_encode(array("retour" => true, "id" => $id)));
 
     }
@@ -185,7 +172,6 @@ class RedactionnelController extends Controller
     /**
      * @param Request $request
      * @return Response
-     * @Route("/admin/redactionnels/inverser", name="inverse_contenu_redac_landing")
      * @throws NonUniqueResultException
      */
     public function inverserAction(Request $request)

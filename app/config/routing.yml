@@ -1,11 +1,6 @@
-landing:
-    resource: "@LandingBundle/Controller/"
-    type: annotation
-
-login:
-    path: /login
-    defaults:
-        _controller: LandingBundle:Security:login
+landing_routes:
+    resource: "@LandingBundle/Resources/config/routing.yml"
+    type: yaml
 
 login_check:
     path: /login_check

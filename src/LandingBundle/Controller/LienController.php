@@ -18,7 +18,6 @@ class LienController extends Controller
     /**
      * @param Request $request
      * @return Response
-     * @Route("/admin/liens/recuperer", name="lien_recup")
      */
     public function recupererAction(Request $request)
     {
@@ -49,7 +48,6 @@ class LienController extends Controller
     /**
      * @param Request $request
      * @return Response
-     * @Route("/admin/liens/ajouter", name="lien_ajout")
      */
     public function ajouterAction(Request $request)
     {

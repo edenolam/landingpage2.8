@@ -4,14 +4,12 @@ namespace LandingBundle\Controller;
 use LandingBundle\Entity\Auteur;
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
 use Symfony\Component\HttpFoundation\Request;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Symfony\Component\HttpFoundation\Response;
 
 class AdminController extends Controller
 {
     /**
      * @return Response
-     * @Route("/admin", name="admin")
      */
     public function indexAction()
     {
@@ -26,12 +24,6 @@ class AdminController extends Controller
     /**
      * @param Request $request
      * @return Response
-     * @Route(
-     *     "/admin/voir/{type}/{fichier}",
-     *      name="file_viewer",
-     *     requirements={"type"="css|template", "fichier"="[a-z0-9-\.]+"},
-     *     options={"utf8": true}
-     *     )
      */
     public function viewerAction(Request $request)
     {
@@ -44,8 +36,10 @@ class AdminController extends Controller
 		else {
             $affichage = "aucun fichier";
         }
-		return $this->render('LandingBundle:Admin:viewer.html.twig', [
-		    'contenu' => $affichage
-        ]);
+		return $this->render('LandingBundle:Admin:viewer.html.twig', array(
+            'type' => $type,
+            'fichier' => $fichier,
+            'contenu' => $affichage
+        ));
     }
 }

@@ -53,13 +53,11 @@ class Fichiers
         return true;
     }
 
-
     public function fichierExist($fichier)
     {
         $filename = $this->targetDir . "/" . $fichier;
         return file_exists($filename);
     }
-
 
     public function afficheFichier($fichier)
     {

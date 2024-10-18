@@ -1,3 +1,171 @@
+login:
+  path: /login
+  defaults:
+    _controller: LandingBundle:Security:login
+
 landing_homepage:
-    path:     /landing
-    defaults: { _controller: LandingBundle:Default:index }
+  path: /
+  defaults: { _controller: LandingBundle:Default:index }
+
+template_final:
+  path: /voir/{url}.html
+  defaults: { _controller: LandingBundle:Default:affichageTemplate }
+
+admin_index:
+  path: /admin
+  defaults: { _controller: LandingBundle:Admin:index }
+
+file_viewer:
+  path: /admin/voir/{type}/{fichier}
+  defaults:
+    _controller: LandingBundle:Admin:viewer
+  requirements:
+    type: css|template
+    fichier: "[a-z0-9-\.]+"
+
+
+auteurs_list:
+  path: /admin/auteurs/liste
+  defaults: { _controller: LandingBundle:Auteur:lister }
+
+auteur_show:
+  path: /admin/auteur/show/{id}
+  defaults: { _controller: LandingBundle:Auteur:show }
+
+auteur_ajout:
+  path: /admin/auteur/ajout
+  defaults: { _controller: LandingBundle:Auteur:ajouter }
+
+auteur_modif:
+  path: /admin/auteur/modifier/{id}
+  defaults: { _controller: LandingBundle:Auteur:modifier }
+  requirements:
+    id: "\d+"
+
+auteur_changer:
+  path: /admin/auteur/changer/{id}
+  defaults: { _controller: LandingBundle:Auteur:changer }
+  requirements:
+    id: "\d+"
+
+auteur_supprime:
+  path: /admin/auteurs/supprimer/{id}
+  defaults: { _controller: LandingBundle:Auteur:supprimer }
+  requirements:
+    id: "\d+"
+
+css:
+  path: /admin/styles/lister
+  defaults: { _controller: LandingBundle:Css:lister }
+
+css_ajout:
+  path: /admin/styles/ajouter
+  defaults: { _controller: LandingBundle:Css:ajouter }
+
+css_modif:
+  path: /admin/styles/modifier
+  defaults: { _controller: LandingBundle:Css:modifier }
+
+css_changer:
+  path: /admin/styles/changer/{id}
+  defaults: { _controller: LandingBundle:Css:changer }
+
+css_supprime:
+  path: /admin/styles/supprimer
+  defaults: { _controller: LandingBundle:Css:supprimer }
+
+landing_index:
+  path: /landing
+  defaults: { _controller: LandingBundle:Landing:index }
+
+admin_landing_liste:
+  path: /admin/pages/lister
+  defaults: { _controller: LandingBundle:Landing:lister }
+
+admin_landing_ajout:
+  path: /admin/pages/ajouter
+  defaults: { _controller: LandingBundle:Landing:ajouter }
+
+admin_landing_modif:
+  path: /admin/pages/modifier/{id}
+  defaults: { _controller: LandingBundle:Landing:modifier }
+
+previsualisation:
+  path: /previsualisation/{url}
+  defaults: { _controller: LandingBundle:Landing:previsualiser }
+
+admin_landing_masquer:
+  path: /admin/pages/masquer
+  defaults: { _controller: LandingBundle:Landing:masquer }
+
+lien_recup:
+  path: /admin/liens/recuperer
+  defaults: { _controller: LandingBundle:Lien:recuperer }
+
+lien_ajout:
+  path: /admin/liens/ajouter
+  defaults: { _controller: LandingBundle:Lien:ajouter }
+
+lien_modif:
+  path: /admin/liens/modifier/{id}
+  defaults: { _controller: LandingBundle:Lien:modifier }
+  requirements:
+    id: '\d+'
+
+lien_supprime:
+  path: /admin/liens/supprimer
+  defaults: { _controller: LandingBundle:Lien:supprimer }
+
+lien_masque:
+  path: /admin/liens/masquer
+  defaults: { _controller: LandingBundle:Lien:masquer }
+
+lien_inverse:
+  path: /admin/liens/inverser
+  defaults: { _controller: LandingBundle:Lien:inverser }
+
+recup_contenu_redac_landing:
+  path: /admin/redactionnels/recuperer
+  defaults: { _controller: LandingBundle:Redactionnel:recuperer }
+
+modif_contenu_redac_landing:
+  path: /admin/redactionnels/modifier/{id}
+  defaults: { _controller: LandingBundle:Redactionnel:modifier }
+
+ajouter_contenu_redac_landing:
+  path: /admin/redactionnels/ajouter
+  defaults: { _controller: LandingBundle:Redactionnel:ajouter }
+
+supprimer_contenu_redac_landing:
+  path: /admin/redactionnel/supprimer
+  defaults: { _controller: LandingBundle:Redactionnel:supprimer }
+
+inverse_contenu_redac_landing:
+  path: /admin/redactionnels/inverser
+  defaults: { _controller: LandingBundle:Redactionnel:inverser }
+
+masquer_contenu_redac_landing:
+  path: /admin/redactionnels/masquer
+  defaults: { _controller: LandingBundle:Redactionnel:masquer }
+
+template:
+  path: /admin/templates/lister
+  defaults: { _controller: LandingBundle:Template:lister }
+
+template_ajout:
+  path: /admin/templates/ajouter
+  defaults: { _controller: LandingBundle:Template:ajouter }
+
+template_modif:
+  path: /admin/templates/modifier/{id}
+  defaults: { _controller: LandingBundle:Template:modifier }
+  requirements:
+    id: "\d+"
+
+template_changer:
+  path: /admin/templates/changer/{id}
+  defaults: { _controller: LandingBundle:Template:changer }
+
+template_supprime:
+  path: /admin/templates/supprimer
+  defaults: { _controller: LandingBundle:Template:supprimer }
