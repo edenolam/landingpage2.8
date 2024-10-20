@@ -13,12 +13,12 @@ services:
   landing.upload_css:
     class: LandingBundle\Services\Fichiers
     public: true
-    arguments: [ '%kernel.root_dir%/web/upload/css' ]
+    arguments: [ '%kernel.root_dir%/../web/upload/css' ]
 
   landing.upload_template:
     class: LandingBundle\Services\Fichiers
     public: true
-    arguments: [ '%kernel.root_dir%/web/upload/template' ]
+    arguments: [ '%kernel.root_dir%/../web/upload/template' ]
 
   landing.slugify:
     class: LandingBundle\Services\Slugify

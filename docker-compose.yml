@@ -3,6 +3,11 @@ services:
     image: mysql:5.7
     environment:
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: landingpage
+      MYSQL_DATABASE: landingpagedb
     ports:
       - "3308:3306"
+  mailhog:
+    image: mailhog/mailhog
+    ports:
+      - "8025:8025"  # Interface web de MailHog
+      - "1025:1025"  # Port SMTP de MailHog

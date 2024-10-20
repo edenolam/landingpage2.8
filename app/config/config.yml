@@ -36,7 +36,7 @@ twig:
   debug: '%kernel.debug%'
   strict_variables: '%kernel.debug%'
   paths:
-    '%kernel.root_dir%/web/upload/template/': templates_landing
+    "%kernel.root_dir%/../web/upload/template": templates_landing
 #  form_themes:
 #    - 'bootstrap_3_layout.html.twig'
 
@@ -63,12 +63,12 @@ doctrine:
     naming_strategy: doctrine.orm.naming_strategy.underscore
     auto_mapping: true
 
-# Swiftmailer Configuration
 swiftmailer:
   transport: '%mailer_transport%'
   host: '%mailer_host%'
   username: '%mailer_user%'
   password: '%mailer_password%'
+  port: '%mailer_port%'
   spool: { type: memory }
 
 ivory_ck_editor:

@@ -169,3 +169,11 @@ template_changer:
 template_supprime:
   path: /admin/templates/supprimer
   defaults: { _controller: LandingBundle:Template:supprimer }
+
+contact:
+  path: /contact
+  defaults: { _controller: LandingBundle:Default:contact }
+
+authentification:
+  path: /authentifier
+  defaults: { _controller: LandingBundle:Default:authentifier }
