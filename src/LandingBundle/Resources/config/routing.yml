@@ -177,3 +177,7 @@ contact:
 authentification:
   path: /authentifier
   defaults: { _controller: LandingBundle:Default:authentifier }
+
+landing_forgot_password:
+  path:     /mot-de-passe-oublie
+  defaults: { _controller: LandingBundle:Security:forgotPassword }

@@ -1,7 +1,11 @@
 <?php
 namespace LandingBundle\Controller;
 
+use LandingBundle\Entity\Auteur;
+use LandingBundle\Form\ForgotPasswordType;
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 class SecurityController extends Controller
 {
     public function loginAction()
@@ -18,6 +22,53 @@ class SecurityController extends Controller
         return $this->render('LandingBundle:security:login.html.twig', [
             'last_username' => $lastUsername,
             'error' => $error,
+        ]);
+    }
+
+    public function forgotPasswordAction(Request $request)
+    {
+        $form = $this->createForm(ForgotPasswordType::class);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $data = $form->getData();
+            $email = $data['email'];
+
+            // Chercher l'utilisateur par email
+            $auteur = $this->getDoctrine()->getRepository(Auteur::class)->findOneBy(['email' => $email]);
+
+            if ($auteur) {
+                // Générer un nouveau mot de passe temporaire
+                $newPassword = bin2hex(random_bytes(4)); // Nouveau mot de passe
+                $auteur->setPassword(password_hash($newPassword, PASSWORD_BCRYPT)); // Hashage du mot de passe
+
+                // Sauvegarder le nouveau mot de passe dans la base de données
+                $em = $this->getDoctrine()->getManager();
+                $em->persist($auteur);
+                $em->flush();
+
+                // Envoyer l'email avec le nouveau mot de passe
+                $message = (new \Swift_Message('Réinitialisation de votre mot de passe'))
+                    ->setFrom('noreply@votreapp.com')
+                    ->setTo($auteur->getEmail())
+                    ->setBody(
+                        $this->renderView(
+                            'LandingBundle:Emails:reset_password.html.twig',
+                            ['newPassword' => $newPassword]
+                        ),
+                        'text/html'
+                    );
+
+                $this->get('mailer')->send($message);
+
+                return new Response("Un email avec votre nouveau mot de passe a été envoyé.");
+            }
+
+            return new Response("Aucun utilisateur trouvé avec cet email.");
+        }
+
+        return $this->render('LandingBundle:security:forgot_password.html.twig', [
+            'form' => $form->createView(),
         ]);
     }
 }
