@@ -18,14 +18,30 @@ class Fichiers
     {
         $slug = new Slugify();
         $seo = $slug->slugify($chaine);
-        $ext = $fichier->guessExtension();
-        $end_filename = $seo . "." . $ext;
-        $compteur = 0;
-        while (file_exists($this->targetDir . "/" . $end_filename)) {
-            $compteur++;
-            $end_filename = $seo . "-" . $compteur . "." . $ext;
+        // Récupération de l'extension (priorité à l'originale)
+        $ext = $fichier->getClientOriginalExtension() ?: $fichier->guessExtension();
+        // Validation de l'extension
+        $allowedExtensions = ['css', 'less', 'html', 'twig'];
+        if (!in_array(strtolower($ext), $allowedExtensions)) {
+            throw new \InvalidArgumentException("Extension non autorisée : " . $ext);
         }
-        $fichier->move($this->targetDir, $end_filename);
+        // Génération du nom de fichier avec un préfixe aléatoire
+        $randomPrefix = substr(md5(uniqid('', true)), 0, 8);
+        $end_filename = $randomPrefix . "-" . $seo . "." . $ext;
+        $filePath = $this->targetDir . "/" . $end_filename;
+        // Vérification de l'unicité du nom
+        $compteur = 0;
+        while (file_exists($filePath)) {
+            $compteur++;
+            $end_filename = $randomPrefix . "-" . $seo . "-" . $compteur . "." . $ext;
+            $filePath = $this->targetDir . "/" . $end_filename;
+        }
+        // Déplacement du fichier
+        try {
+            $fichier->move($this->targetDir, $end_filename);
+        } catch (\Exception $e) {
+            throw new \RuntimeException("Erreur lors du téléversement : " . $e->getMessage());
+        }
         return $end_filename;
     }
 
@@ -63,6 +79,4 @@ class Fichiers
     {
         return file_get_contents($this->targetDir . "/" . $fichier);
     }
-
-
 }

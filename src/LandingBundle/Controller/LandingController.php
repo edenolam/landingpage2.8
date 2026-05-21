@@ -37,7 +37,7 @@ class LandingController extends Controller
     public function listerAction()
     {
         $em = $this->getDoctrine()->getManager();
-        $pages = $em->getRepository(Landing::class)->findBy([], ['date' => 'DESC']);
+        $pages = $em->getRepository(Landing::class)->findBy([], ['date' => 'ASC']);
         return $this->render('LandingBundle:Landings:lister.html.twig', array(
             "pages" => $pages
         ));

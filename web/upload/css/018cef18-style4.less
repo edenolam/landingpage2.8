@@ -22,7 +22,6 @@ html {
 a{
     text-decoration: none;
 }
-
 body{
     font-family: "Raleway","Helvetica Neue",Helvetica,Arial,sans-serif;
     }
@@ -63,11 +62,12 @@ h6 {
 
 .intro-header {
     text-align: center;
-    background-color:#d35400;
-    & h2{
+    background-color: #19d055;
+    & h1{
         color:#e8f1f9;
     }
 }
+
 .intro-message {
     position: relative;
     padding-top: 10%;
@@ -76,6 +76,7 @@ h6 {
 
 .intro-message > h2 {
     margin: 0;
+    //text-shadow: 2px 2px 3px rgba(0,0,0,0.6);
     font-size: 2em;
     color:#f2efef;
 }
@@ -100,46 +101,50 @@ h6 {
 }
 ////////////////*****************************partie dynamique modifiable***********************/////////////////
 
-.content-section:nth-child(2n+1){
-    background-color: #f9f4f4;
+.content-section{
+    background-color: #FFFFFF;
     color:#7f8c8d;
     text-align:justify;
     line-height:30px;
     word-wrap: break-word; 
+    display:flex;
+    justify-content:center;
+    align-items:stretch;
+    flex-direction:row;
+    flex-wrap:wrap;
+    padding: 0;
 }
-
-.content-section:nth-child(2n+0){
-    text-align:justify;
-    color:#7f8c8d;
-    line-height:30px;
-    word-wrap: break-word;
-    margin-left: 50%;
+.marge{
+    padding: 50px 0 0 ;
+    flex:1 0 50%;
+    display:flex !important;
+    flex-direction:column;
 }
-
 .text_redac{
-    width: 50%;
-    padding: 35px 10px;
+    padding: 10px;
+    flex:1 1 auto;
 }
 
+.carte{
+    
+}
 .section-heading {
     margin-bottom: 30px;
-    font-size: 1.5em;
-       
-    
+    font-size: 1.5em; 
 }
 
 .section-heading-spacer {
     float: left;
     width: 200px;
-    border-top: 3px solid #e7e7e7;   
+    border-top: 3px solid #e7e7e7;
+    
 }
 
-.carte{
-}
 
 .carte-texte { 
     margin:0 25px;            
 }
+
 
 
 /****************banner*********************/
@@ -147,11 +152,11 @@ h6 {
 
 .banner {
     padding: 80px 0;
-    color: #f8f8f8;
-    background-color:#d35400;
+    background-color:#e74c3c;
     & h2 {
         margin: 0;
         font-size: 2em;
+        color:#F9F4F4;
     }
     
     & ul {
@@ -162,7 +167,8 @@ h6 {
          margin-bottom: 10px;
         }
 }
-.social-buttons {
+
+.banner-social-buttons {
     margin-top: 0;
 }
 
@@ -173,19 +179,20 @@ h6 {
 footer {
     background-color:darken(@gris,30);
     padding:80px 0px;
-    color:#fff;
+    color:white;
     & .titre_ancre_footer > li > a{
         text-decoration: none;
         color: @gris;
     }
     & #link-bottom {
         display:block;
-        border:2px solid #fff; 
+        border:2px solid white; 
         border-radius:50%; 
         max-width:35px; 
         max-height:35px; 
         line-height:35px; 
         margin:0px auto;
+        color:white; 
         & i { position:relative; 
               top:-5px; 
           }
@@ -213,8 +220,7 @@ p.copyright {
 }
 
 
-/************************media queries 767 px**************************/
-
+//////////************************media queries 767 px**************************//////////////
 /****************header************************/
 @media(max-width:@w-sm) {
     .intro-header {
@@ -247,23 +253,14 @@ p.copyright {
 /****************content************************/
 @media(max-width:767px){
 
-    .content-section:nth-child(2n+1){
+    .content-section{
     padding: 50px 0 20px;
     background-color: #f9f4f4;
     text-align:justify;
     line-height:30px;
     word-wrap: break-word; 
     }
-
-    .content-section:nth-child(2n+0){
-        padding: 50px 0 20px;
-        text-align:justify;
-        line-height:30px;
-        word-wrap: break-word;
-        margin-left: 0;
-
-    }
-
+    
      .carte-texte > h2{
         font-size: 1.5em;
     }

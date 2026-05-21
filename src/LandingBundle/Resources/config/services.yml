@@ -1,3 +1,8 @@
+parameters:
+  upload_base_dir: '%kernel.root_dir%/../web/upload'
+  upload_css_dir: '%upload_base_dir%/css'
+  upload_template_dir: '%upload_base_dir%/template'
+
 services:
   landing.command.create_user:
     class: LandingBundle\Command\CreateUserCommand
@@ -13,12 +18,12 @@ services:
   landing.upload_css:
     class: LandingBundle\Services\Fichiers
     public: true
-    arguments: [ '%kernel.root_dir%/../web/upload/css' ]
+    arguments: [ '%upload_css_dir%' ]
 
   landing.upload_template:
     class: LandingBundle\Services\Fichiers
     public: true
-    arguments: [ '%kernel.root_dir%/../web/upload/template' ]
+    arguments: [ '%upload_template_dir%' ]
 
   landing.slugify:
     class: LandingBundle\Services\Slugify
