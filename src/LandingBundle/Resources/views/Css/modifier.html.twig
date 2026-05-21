@@ -20,7 +20,8 @@
                 {{ form_label(form.fichier, "Fichier CSS :", {"label_attr":{"class":"col-xs-12 col-sm-2 control-label"}}) }}
                 <div class="col-xs-12 col-sm-6">
                     {% if serviceFichiersCss.fichierExist(css.fichier) %}
-                        Fichier actuel : <a href="{{ path("file_viewer", {"type":"css", "fichier":css.fichier}) }}" target="_blank">{{ css.fichier }}</a>
+                        Fichier actuel : <a href="{{ path("file_viewer", {"type":"css", "fichier":css.fichier}) }}"
+                                            target="_blank">{{ css.fichier }}</a>
                     {% else %}
                         Fichier introuvable ({{ css.fichier }})
                     {% endif %}
@@ -34,9 +35,11 @@
                     {% if serviceFichiersCss.fichierExist(css.fichierLess) %}
                         {# Vérifiez le type du fichier avant de générer l'URL #}
                         {% if css %}
-                            <a href="{{ path("file_viewer", {"type": "css", "fichier": css.fichier}) }}" target="_blank">{{ css.fichier }}</a>
+                            <a href="{{ path("file_viewer", {"type": "css", "fichier": css.fichier}) }}"
+                               target="_blank">{{ css.fichier }}</a>
                         {% elseif less %}
-                            <a href="{{ path("file_viewer", {"type": "less", "fichier": less.fichier}) }}" target="_blank">{{ less.fichier }}</a>
+                            <a href="{{ path("file_viewer", {"type": "less", "fichier": less.fichier}) }}"
+                               target="_blank">{{ less.fichier }}</a>
                         {% endif %}
                     {% else %}
                         Fichier introuvable ({{ css.fichierLess }})

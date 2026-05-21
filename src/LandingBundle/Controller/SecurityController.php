@@ -39,7 +39,7 @@ class SecurityController extends Controller
 
             if ($auteur) {
                 // Générer un nouveau mot de passe temporaire
-                $newPassword = bin2hex(random_bytes(4)); // Nouveau mot de passe
+                $newPassword = bin2hex(random_bytes(16)); // Nouveau mot de passe
                 $auteur->setPassword(password_hash($newPassword, PASSWORD_BCRYPT)); // Hashage du mot de passe
 
                 // Sauvegarder le nouveau mot de passe dans la base de données
@@ -61,7 +61,8 @@ class SecurityController extends Controller
 
                 $this->get('mailer')->send($message);
 
-                return new Response("Un email avec votre nouveau mot de passe a été envoyé.");
+                $this->addFlash('success', 'Un email avec un lien de réinitialisation a été envoyé à votre adresse.');
+                return $this->redirectToRoute('landing_forgot_password'); // Redirection vers la page
             }
 
             return new Response("Aucun utilisateur trouvé avec cet email.");
